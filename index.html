@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friend Chat</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #0a1b2d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 3em;
+    margin: 20px 0;
+    background: linear-gradient(90deg, #ff6a00, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+  }
+
+  .chat-section {
+    width: 90%;
+    max-width: 800px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .messages {
+    flex: 1;
+    min-height: 200px;
+    max-height: 500px;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.02);
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .message {
+    background: rgba(255,255,255,0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 5px 0;
+    box-shadow: 0 0 5px rgba(255,255,255,0.2);
+  }
+
+  .message-user {
+    font-weight: bold;
+    color: #ffcc00;
+  }
+
+  .message-text {
+    margin-top: 3px;
+  }
+
+  input[type="text"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-right: 10px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ff6a00, #ff00ff);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(255,0,255,0.5);
+  }
+</style>
+</head>
+<body>
+
+<h1>Friend Chat</h1>
+
+<div class="chat-section">
+  <div class="messages" id="chat-messages"></div>
+  <input type="text" id="chat-input" placeholder="Scrivi un messaggio...">
+  <button onclick="sendMessage()">Invia</button>
+</div>
+
+<script>
+let username = '';
+
+function askUsername() {
+  username = prompt("Benvenuto su Friend Chat! Inserisci il tuo nome utente:");
+  if (!username || username.trim() === '') {
+    username = 'Utente';
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (text === '') return;
+
+  const messagesDiv = document.getElementById('chat-messages');
+
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'message';
+
+  const userSpan = document.createElement('span');
+  userSpan.className = 'message-user';
+  userSpan.innerText = username + ': ';
+
+  const textSpan = document.createElement('span');
+  textSpan.className = 'message-text';
+  textSpan.innerText = text;
+
+  messageDiv.appendChild(userSpan);
+  messageDiv.appendChild(textSpan);
+  messagesDiv.appendChild(messageDiv);
+
+  messagesDiv.scrollTop = messagesDiv.scrollHeight; // scroll automatico
+  input.value = '';
+}
+
+// Chiedi il nome utente all'ingresso
+window.onload = askUsername;
+</script>
+
+</body>
+</html>
